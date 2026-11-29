@@ -10,8 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const response = await fetch("/activities");
       const activities = await response.json();
 
-      // Clear loading message
+      // Clear loading message and previously loaded activity options
       activitiesList.innerHTML = "";
+      activitySelect.querySelectorAll("option[data-dynamic]").forEach((option) => option.remove());
 
       // Populate activities list
       Object.entries(activities).forEach(([name, details]) => {
@@ -40,6 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Add option to select dropdown
         const option = document.createElement("option");
         option.value = name;
+        option.dataset.dynamic = "true";
         option.textContent = name;
         activitySelect.appendChild(option);
       });
@@ -68,6 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (response.ok) {
         messageDiv.textContent = result.message;
+        await fetchActivities();
         messageDiv.className = "success";
         signupForm.reset();
       } else {
